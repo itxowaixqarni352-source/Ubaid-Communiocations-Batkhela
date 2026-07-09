@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubaid Communication Center & General Supplier</title>
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #333;
+            --light-bg: #f4f6f9;
+            --border-color: #ccc;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--secondary-color);
+        }
+
+        /* Login Screen styling */
+        #login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* Main Dashboard Styling */
+        #dashboard {
+            display: none;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            max-height: 80px;
+            width: auto;
+        }
+
+        .business-title h1 {
+            margin: 0;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        .business-title p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .contact-actions {
+            text-align: right;
+        }
+
+        /* Form styling */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-danger { background-color: var(--danger-color); color: white; }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover { background-color: #f8f9fa; }
+
+        /* Print Specific Styling */
+        @media print {
+            body { background: white; color: black; }
+            #login-container, .no-print, .btn, .delete-btn-cell { display: none !important; }
+            #dashboard { display: block !important; box-shadow: none; padding: 0; }
+            th { background-color: #333 !important; color: white !important; }
+            table { border: 1px solid #000; }
+            th, td { border: 1px solid #000; padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOGIN PANEL -->
+    <div id="login-container">
+        <img src="WhatsApp Image 2026-07-08 at 11.05.18 PM.jpeg" alt="Logo" style="max-width: 200px; margin-bottom: 15px;">
+        <h3>Ubaid Communication Center<br><small>Admin Login</small></h3>
+        <div class="form-group" style="margin-bottom: 15px; text-align: left;">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+        <div class="form-group" style="margin-bottom: 20px; text-align: left;">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+        <button class="btn btn-primary" style="width: 100%;" onclick="checkLogin()">Login</button>
+        <p id="login-error" style="color: red; margin-top: 10px; display: none;">Invalid Username or Password!</p>
+    </div>
+
+    <!-- MAIN SYSTEM DASHBOARD -->
+    <div id="dashboard">
+        <header>
+            <div class="logo-area">
+                <img src="WhatsApp Image 2026-07-08 at 11.05.18 PM.jpeg" alt="Ubaid Communication Center Logo">
+                <div class="business-title">
+                    <h1>Ubaid Communication Center & General Supplier</h1>
+                    <p>Main Bazar Batkhela</p>
+                </div>
+            </div>
+            <div class="contact-actions no-print">
+                <button class="btn btn-danger" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <h3 class="no-print" style="border-left: 4px solid var(--primary-color); padding-left: 10px;">Add New Customer Record</h3>
+        
+        <!-- Record Insertion Form -->
+        <form id="customerForm" class="no-print" onsubmit="addRecord(event)">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Customer Name *</label>
+                    <input type="text" id="custName" required placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="custPhone" required placeholder="03xx-xxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>Service / Item Type *</label>
+                    <select id="serviceType" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="Branded Laptop">Laptop/Computer</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Laptop Accessories">Laptop/Computer Accessories</option>
+                        <option value="Printer Accessories">Printer Accessories</option>
+                        <option value="General Order">General Order Supply</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Item Description & Brand</label>
+                    <input type="text" id="itemDesc" placeholder="e.g., HP LaserJet, Dell Latitude">
+                </div>
+                <div class="form-group">
+                    <label>Total Bill (PKR)</label>
+                    <input type="number" id="totalBill" placeholder="Amount" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Balance Paid (PKR)</label>
+                    <input type="number" id="Balance" placeholder="Amount" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Dues (PKR)</label>
+                    <input type="number" id="Dues" placeholder="Amount" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Delivered">Delivered</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label>Issue / Remarks</label>
+                <textarea id="remarks" rows="2" placeholder="Describe work done or customer requirements..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">💾 Save Record</button>
+            <button type="button" class="btn btn-primary" style="margin-left: 10px;" onclick="window.print()">🖨️ Print Current Record</button>
+        </form>
+
+        <!-- Customer Records Database View -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+            <h3>Customer Database Log</h3>
+            <button class="btn btn-primary no-print" onclick="window.print()">🖨️ Print Table</button>
+        </div>
+        
+        <div class="table-responsive">
+            <table id="recordsTable">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Remarks</th>
+                        <th>Total Bill</th>
+                        <th>Balance Paid</th>
+                        <th>Dues</th>
+                        <th>Status</th>
+                        <th class="no-print">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Dynamic entries render here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const errorMsg = document.getElementById('login-error');
+
+            if (user === "ubaid" && pass === "ubaid@1122") {
+                localStorage.setItem('ubaid_logged_in', 'true');
+                errorMsg.style.display = 'none';
+                showDashboard();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById('login-container').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            loadRecords();
+        }
+
+        function logout() {
+            localStorage.removeItem('ubaid_logged_in');
+            document.getElementById('login-container').style.display = 'block';
+            document.getElementById('dashboard').style.display = 'none';
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('ubaid_logged_in') === 'true') {
+                showDashboard();
+            }
+        }
+
+        function addRecord(e) {
+            e.preventDefault();
+
+            const record = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString(),
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                category: document.getElementById('serviceType').value,
+                desc: document.getElementById('itemDesc').value || '-',
+                bill: document.getElementById('totalBill').value ? document.getElementById('totalBill').value + " PKR" : "0 PKR",
+                balance: document.getElementById('Balance').value ? document.getElementById('Balance').value + " PKR" : "0 PKR",
+                dues: document.getElementById('Dues').value ? document.getElementById('Dues').value + " PKR" : "0 PKR",
+                status: document.getElementById('status').value,
+                remarks: document.getElementById('remarks').value || '-'
+            };
+
+            let records = JSON.parse(localStorage.getItem('customer_records')) || [];
+            records.push(record);
+            localStorage.setItem('customer_records', JSON.stringify(records));
+            
+            document.getElementById('customerForm').reset();
+            loadRecords();
+        }
+
+        function loadRecords() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            let records = JSON.parse(localStorage.getItem('customer_records')) || [];
+
+            if(records.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;">No records found.</td></tr>`;
+                return;
+            }
+
+            records.forEach(rec => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${rec.date}</td>
+                    <td><strong>${rec.name}</strong></td>
+                    <td><a href="tel:${rec.phone}" style="text-decoration:none; color:inherit;">${rec.phone} 📞</a></td>
+                    <td>${rec.category}</td>
+                    <td>${rec.desc}</td>
+                    <td>${rec.remarks}</td>
+                    <td>${rec.bill}</td>
+                    <td>${rec.balance}</td>
+                    <td style="color: #dc3545; font-weight: bold;">${rec.dues || '0 PKR'}</td>
+                    <td><span style="padding:4px 8px; border-radius:4px; font-weight:bold; font-size:12px; background:${rec.status === 'Completed' ? '#d4edda' : rec.status === 'Delivered' ? '#cce5ff' : '#fff3cd'}">${rec.status}</span></td>
+                    <td class="no-print delete-btn-cell"><button class="btn btn-danger" style="padding:4px 8px; font-size:12px;" onclick="deleteRecord(${rec.id})">Delete</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function deleteRecord(id) {
+            if(confirm("Are you sure you want to delete this record?")) {
+                let records = JSON.parse(localStorage.getItem('customer_records')) || [];
+                records = records.filter(r => r.id !== id);
+                localStorage.setItem('customer_records', JSON.stringify(records));
+                loadRecords();
+            }
+        }
+    </script>
+</body>
+</html>
